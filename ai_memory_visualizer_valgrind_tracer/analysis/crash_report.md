@@ -28,7 +28,7 @@ NULL pointer dereference. It is not a use-after-free (the node was not freed yet
 Check before dereferencing: if (p != NULL) printf("second=%d\n", p->value);
 
 ## AI explanations critique
-- What the AI said: (write here exactly what the AI told you)
-- Correct parts:
-- Incorrect or speculative parts:
-- How I verified it: (code, valgrind output, the memory map)
+- AI usage: an AI assistant (Claude) proposed the root cause and the fix for programs/crash.c.
+- Correct parts: NULL pointer dereference (p = p->next gives NULL, then p->value reads address 0x0), the causal chain, and the check-before-dereference fix.
+- Limitation / speculative parts: the AI wrote the report without executing the program, so the claims "prints first=1" and "Valgrind reports Address 0x0" were predictions, not observations.
+- How I verified it: I ran ./programs/crash and read analysis/crash_valgrind.txt, then checked that the failing line, the invalid read of size 4 and Address 0x0 match the report. value is the first struct member (offset 0), so the faulting address is exactly 0x0.

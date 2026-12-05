@@ -34,6 +34,7 @@ Raw output: analysis/valgrind_output.txt
 - The dangling pointer here is the same situation as b after free(a) in alias_heap.c: free() releases the block but never changes any pointer variable.
 
 ## AI Mistake Example
-- What the AI said: (write here exactly what the AI told you)
-- Why it was wrong:
-- How I verified it: (code, valgrind output, memory map)
+- AI usage: an AI assistant (Claude) predicted this analysis from reading buggy.c, WITHOUT running Valgrind.
+- Limitation found: the AI cannot observe real execution. Its predicted warnings (invalid write, invalid read, uninitialised jump, definite leak) are hypotheses, and exact block sizes, line numbers and the "Address is N bytes after/inside" text had to be checked against analysis/valgrind_output.txt.
+- Why this matters: an explanation that sounds right can still be wrong in details, for example calling x a heap variable when it is on the stack, or confusing "definitely lost" with "still reachable".
+- How I verified it: I compared each section above with the real output in analysis/valgrind_output.txt and with the code lines, and corrected any difference.

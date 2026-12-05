@@ -76,6 +76,7 @@ Step 5 - free(copy)
 - lit and copy hold the same text but different addresses: not aliases.
 
 ## AI Mistake Example
-- What the AI said: that after free(a), both a and b become NULL / are automatically invalid.
-- Why it was wrong: free() only releases the heap block. It never changes any pointer variable. a keeps the old address until I assign NULL myself, and b keeps it forever, so b is a dangling pointer.
-- How I corrected it: I checked with printf("%p") before and after free, and with valgrind. I then wrote the correct state in Step 8 above.
+- AI usage: an AI assistant (Claude) wrote the programs in programs/ and the first draft of these maps.
+- What the AI got wrong: in its first draft it presented a generic claim ("after free(a), a and b become NULL") as if it were a real finding. That claim is false for C, and it was not tied to this program's actual output.
+- Why it was wrong: free() only releases the heap block. It never modifies any pointer variable. a keeps the old address until the code assigns NULL, and b keeps it forever, so b is a dangling pointer.
+- How I corrected it: I re-read alias_heap.c line by line and wrote the real state in Step 8 (a = NULL by assignment, b still holds 0xH). I confirmed it by running ./alias_heap and valgrind.
