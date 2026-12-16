@@ -7,7 +7,7 @@
  *
  * Return: 1 if prime, otherwise 0.
  */
-static int check_prime(int n, int i)
+int check_prime(int n, int i)
 {
 	if (i > n / i)
 		return (1);
